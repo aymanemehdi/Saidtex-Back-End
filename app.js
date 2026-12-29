@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const loginRoutes = require('./routes/loginRoutes');
+const partnerRoutes = require('./routes/partnerRoutes');
 
 require('dotenv').config();
 
@@ -14,6 +15,7 @@ mongoose.connect(process.env.URL)
   .catch((error) => console.log("Error: ", error));
 
 app.use('/login', loginRoutes);
+app.use('/partner', partnerRoutes);
 
 if (!process.env.VERCEL) {
   const port = process.env.PORT || 3000;
