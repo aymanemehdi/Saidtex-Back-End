@@ -3,12 +3,14 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const loginRoutes = require('./routes/loginRoutes');
 const partnerRoutes = require('./routes/partnerRoutes');
+const middlewareLog = require('./middlewares/middleware');
 
 require('dotenv').config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(middlewareLog);
 
 mongoose.connect(process.env.URL)
   .then(() => console.log("Connected to database"))
